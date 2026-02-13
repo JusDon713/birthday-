@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --electric-blue: #00D4FF;
+            --deep-blue: #0047AB;
+            --silver: #C0C0C0;
+            --platinum: #E5E4E2;
+            --midnight: #191970;
+            --cyan: #00FFFF;
+            --shimmer: #F0F8FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-align: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-blue) 50%, var(--electric-blue) 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--silver);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-200px) translateX(-30px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-100px) translateX(-50px) rotate(270deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header with animated title */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Righteous', cursive;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            background: linear-gradient(45deg, var(--electric-blue), var(--silver), var(--cyan), var(--platinum));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite, textGlow 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(0, 212, 255, 1));
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--platinum);
+            font-weight: 700;
+            animation: fadeIn 1.5s ease-out 0.5s both;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Confetti rain */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall 5s linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Birthday message card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(192, 192, 192, 0.3);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 60px auto;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                        0 0 40px rgba(0, 212, 255, 0.2) inset;
+            animation: cardFloat 1s ease-out 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes cardFloat {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(0, 255, 255, 0.1), 
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .message-card h2 {
+            font-family: 'Righteous', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--electric-blue);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 1.8;
+            color: var(--shimmer);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .editable-message {
+            background: rgba(0, 71, 171, 0.3);
+            border: 2px solid var(--silver);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 200px;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: white;
+            line-height: 1.8;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Balloons */
+        .balloons {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, var(--electric-blue), var(--deep-blue));
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: balloonFloat 6s ease-in-out infinite;
+            box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.3),
+                        0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .balloon:nth-child(2) {
+            background: radial-gradient(circle at 30% 30%, var(--silver), var(--platinum));
+            animation-delay: -2s;
+        }
+
+        .balloon:nth-child(3) {
+            background: radial-gradient(circle at 30% 30%, var(--cyan), var(--electric-blue));
+            animation-delay: -4s;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(192, 192, 192, 0.5);
+        }
+
+        @keyframes balloonFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        /* Stars decoration */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message-card {
+                padding: 40px 25px;
+                margin: 40px 20px;
+            }
+
+            .balloon {
+                width: 40px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Particles -->
+    <div id="particles"></div>
+
+    <!-- Confetti -->
+    <div id="confetti-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>HAPPY BIRTHDAY!</h1>
+            <p class="subtitle">To My Amazing Bestie 💙</p>
+        </header>
+
+        <div class="message-card">
+            <h2>A Special Message For You</h2>
+            <div class="message-content">
+                <p class="message-text">
+                    A special birthday wish just for you! 💙✨
+                </p>
+                <div class="editable-message" id="birthdayMessage">
+                    Happy Birthday to the most incredible person I know! 🎂✨
+                    
+                    You bring so much joy, laughter, and light into my life. Today we celebrate YOU and all the amazing moments we've shared together.
+                    
+                    Here's to another year of adventures, inside jokes, and unforgettable memories!
+                    
+                    Love you endlessly! 💙🎉
+                    
+                    Stop been stubborn and a lover girl. I LOVE YOU MY WEREY ❤️💘
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Balloons -->
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create confetti
+        const confettiContainer = document.getElementById('confetti-container');
+        const colors = ['#00D4FF', '#C0C0C0', '#00FFFF', '#E5E4E2', '#0047AB'];
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            confettiContainer.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 8000);
+        }
+        
+
+        // Create confetti continuously
+        setInterval(createConfetti, 300);
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createConfetti, i * 100);
+        }
+
+        // Save message to localStorage
+        const messageBox = document.getElementById('birthdayMessage');
+    </script>
+</body>
+</html>
